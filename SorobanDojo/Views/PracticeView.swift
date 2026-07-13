@@ -4,6 +4,8 @@ import SpriteKit
 struct PracticeView: View {
     @EnvironmentObject var loc: LocalizationManager
     @StateObject private var state = SorobanState()
+    @State private var scene: SorobanScene?
+    @State private var sceneSize: CGSize = .zero
 
     var body: some View {
         ZStack {
@@ -25,7 +27,7 @@ struct PracticeView: View {
                 .padding(.vertical, 12)
 
                 GeometryReader { geo in
-                    SpriteView(scene: makeScene(size: geo.size), options: [.ignoresSiblingOrder])
+                    SpriteView(scene: sceneFor(size: geo.size), options: [.ignoresSiblingOrder])
                         .background(Color.clear)
                 }
 
@@ -42,12 +44,21 @@ struct PracticeView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear { OrientationManager.lock(.landscape) }
+        .onDisappear { OrientationManager.lock(.portrait) }
     }
 
-    private func makeScene(size: CGSize) -> SorobanScene {
-        let scene = SorobanScene(size: size)
-        scene.scaleMode = .resizeFill
-        scene.sorobanState = state
-        return scene
+    // 端末の向きが変わってサイズが変化したときだけ盤面を作り直す。
+    // 珠を弾くたびの再評価で盤がリセットされないよう、同じサイズなら使い回す。
+    private func sceneFor(size: CGSize) -> SorobanScene {
+        if let scene, sceneSize == size { return scene }
+        let newScene = SorobanScene(size: size)
+        newScene.scaleMode = .resizeFill
+        newScene.sorobanState = state
+        DispatchQueue.main.async {
+            self.scene = newScene
+            self.sceneSize = size
+        }
+        return newScene
     }
 }

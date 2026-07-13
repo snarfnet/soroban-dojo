@@ -53,18 +53,10 @@ struct MitorizanView: View {
     private var solvingView: some View {
         VStack(spacing: 16) {
             ScrollView {
-                VStack(alignment: .trailing, spacing: 6) {
-                    ForEach(Array(problem.termStrings().enumerated()), id: \.offset) { _, s in
-                        Text(s)
-                            .font(.system(size: 30, weight: .medium, design: .monospaced))
-                            .foregroundColor(DojoTheme.ink)
-                    }
-                    Rectangle().fill(DojoTheme.ink).frame(height: 2).padding(.vertical, 4)
-                }
-                .frame(maxWidth: .infinity, alignment: .trailing)
-                .padding(.horizontal, 40)
+                AnzanColumn(terms: problem.terms, fontSize: 40)
+                    .padding(.horizontal, 24)
             }
-            .frame(maxHeight: 220)
+            .frame(maxHeight: 260)
 
             Text(answer.isEmpty ? "?" : answer)
                 .font(DojoTheme.mono)

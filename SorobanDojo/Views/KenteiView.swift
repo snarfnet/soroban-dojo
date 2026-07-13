@@ -81,18 +81,10 @@ struct KenteiView: View {
             .padding(.horizontal, 20)
 
             ScrollView {
-                VStack(alignment: .trailing, spacing: 4) {
-                    ForEach(Array(currentProblem.termStrings().enumerated()), id: \.offset) { _, s in
-                        Text(s)
-                            .font(.system(size: 26, weight: .medium, design: .monospaced))
-                            .foregroundColor(DojoTheme.ink)
-                    }
-                    Rectangle().fill(DojoTheme.ink).frame(height: 2).padding(.vertical, 2)
-                }
-                .frame(maxWidth: .infinity, alignment: .trailing)
-                .padding(.horizontal, 44)
+                AnzanColumn(terms: currentProblem.terms, fontSize: 34)
+                    .padding(.horizontal, 28)
             }
-            .frame(maxHeight: 180)
+            .frame(maxHeight: 200)
 
             Text(answer.isEmpty ? "?" : answer)
                 .font(DojoTheme.mono)

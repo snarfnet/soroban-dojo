@@ -148,8 +148,10 @@ final class SorobanReader: NSObject, ObservableObject, AVSpeechSynthesizerDelega
     func readProblem(_ problem: AnzanProblem, lang: AppLang, onFinish: (() -> Void)? = nil) {
         stop()
         self.onFinish = onFinish
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
-        try? AVAudioSession.sharedInstance().setActive(true)
+        // マナーモードでも声が出るよう .playback にし、他アプリの音は絞る。
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        try? session.setActive(true, options: [])
 
         let voiceLang = lang == .ja ? "ja-JP" : "en-US"
         let voice = AVSpeechSynthesisVoice(language: voiceLang)

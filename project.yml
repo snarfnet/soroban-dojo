@@ -32,5 +32,7 @@ targets:
         UIDeviceFamily: [1]
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         CFBundleLocalizations: [ja, en]
         CFBundleDevelopmentRegion: ja

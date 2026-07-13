@@ -24,7 +24,7 @@ enum DojoTheme {
     static let mono = Font.system(size: 44, weight: .semibold, design: .monospaced)
 }
 
-// 和紙テクスチャ風の背景
+// 和紙テクスチャ風の背景。青海波と淡いにじみで和の雰囲気を出す。
 struct WashiBackground: View {
     var body: some View {
         ZStack {
@@ -33,6 +33,37 @@ struct WashiBackground: View {
                 startPoint: .top,
                 endPoint: .bottom
             )
+            // 青海波（せいがいは）の同心円を下側に敷く
+            Canvas { ctx, size in
+                let step = size.width / 7.0            // 波1つの幅
+                let rows = Int(size.height / (step * 0.5)) + 2
+                let cols = Int(size.width / step) + 2
+                let arcCount = 3
+                for row in 0..<rows {
+                    for col in -1..<cols {
+                        let offsetX = (row % 2 == 0) ? 0 : step / 2
+                        let cx = Double(col) * step + offsetX
+                        let cy = Double(row) * step * 0.5
+                        // 画面下ほど濃く、上は消す
+                        let depth = cy / size.height
+                        let baseA = max(0, depth - 0.15) * 0.06
+                        if baseA <= 0 { continue }
+                        for a in 0..<arcCount {
+                            let r = step * 0.5 * (Double(a + 1) / Double(arcCount))
+                            var path = Path()
+                            path.addArc(center: CGPoint(x: cx, y: cy),
+                                        radius: r,
+                                        startAngle: .degrees(180),
+                                        endAngle: .degrees(360),
+                                        clockwise: false)
+                            ctx.stroke(path,
+                                       with: .color(DojoTheme.indigo.opacity(baseA)),
+                                       lineWidth: 1.1)
+                        }
+                    }
+                }
+            }
+            // 和紙の斑点テクスチャ
             Canvas { ctx, size in
                 var seed: UInt64 = 20260713
                 func rnd() -> Double {
@@ -50,6 +81,13 @@ struct WashiBackground: View {
                     )
                 }
             }
+            // 四隅を落とす淡いにじみ（周辺減光）
+            RadialGradient(
+                colors: [Color.clear, DojoTheme.ink.opacity(0.06)],
+                center: .center,
+                startRadius: 220,
+                endRadius: 620
+            )
         }
         .ignoresSafeArea()
     }
