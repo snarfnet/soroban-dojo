@@ -24,7 +24,7 @@ struct PracticeView: View {
                         .animation(.snappy, value: state.displayValue)
                 }
                 .padding(.horizontal, 20)
-                .padding(.vertical, 12)
+                .padding(.vertical, 6)
 
                 GeometryReader { geo in
                     SpriteView(scene: sceneFor(size: geo.size), options: [.ignoresSiblingOrder])
@@ -40,7 +40,8 @@ struct PracticeView: View {
                     }
                 }
                 .buttonStyle(SealButtonStyle())
-                .padding(20)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
             }
         }
         .navigationBarTitleDisplayMode(.inline)

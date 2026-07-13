@@ -44,9 +44,9 @@ class SorobanScene: SKScene {
     // MARK: - Layout
 
     private func calculateLayout() {
-        let margin: CGFloat = 20
+        let margin: CGFloat = 14
         let sorobanWidth = size.width - margin * 2
-        let sorobanHeight = size.height * 0.85
+        let sorobanHeight = size.height * 0.94
 
         let sorobanY = (size.height - sorobanHeight) / 2
 
@@ -67,7 +67,7 @@ class SorobanScene: SKScene {
         rodStartX = frameRect.minX + rodSpacing
 
         beadWidth = rodSpacing * 0.82
-        beadHeight = min(sorobanHeight * 0.065, beadWidth * 0.6)
+        beadHeight = min(sorobanHeight * 0.11, beadWidth * 0.62)
         beadSpacing = beadHeight * 0.15
 
         heavenTopY = topFrameY - beadHeight * 0.8
